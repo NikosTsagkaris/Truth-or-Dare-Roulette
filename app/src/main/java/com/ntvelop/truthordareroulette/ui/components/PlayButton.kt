@@ -7,11 +7,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ntvelop.truthordareroulette.R
+import com.ntvelop.truthordareroulette.ui.localization.LocalAppStrings
 import com.ntvelop.truthordareroulette.ui.theme.TruthOrDareRouletteTheme
 
 /**
@@ -31,7 +30,7 @@ fun PlayButton(
             .height(56.dp)
     ) {
         Text(
-            text = stringResource(R.string.play),
+            text = LocalAppStrings.current.play,
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold
         )

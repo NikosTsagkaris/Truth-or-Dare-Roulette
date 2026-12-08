@@ -1,0 +1,172 @@
+package com.ntvelop.truthordareroulette.ui.localization
+
+import androidx.compose.runtime.staticCompositionLocalOf
+
+enum class AppLanguage(
+    val flag: String,
+    val label: String
+) {
+    EN("\uD83C\uDDEC\uD83C\uDDE7", "English"),
+    FR("\uD83C\uDDEB\uD83C\uDDF7", "Français"),
+    EL("\uD83C\uDDEC\uD83C\uDDF7", "Ελληνικά")
+}
+
+data class AppStrings(
+    val appName: String,
+    val play: String,
+    val howToPlay: String,
+    val gotIt: String,
+    val phase1Title: String,
+    val phase1Desc: String,
+    val phase2Title: String,
+    val phase2Desc: String,
+    val phase3Title: String,
+    val phase3Desc: String,
+    val setupTitle: String,
+    val truth: String,
+    val dare: String,
+    val truthPrefix: String,
+    val darePrefix: String,
+    val continueHere: String,
+    val addAnother: String,
+    val beginGame: String,
+    val placeYourFingers: String,
+    val back: String,
+    val truthLabel: String,
+    val dareLabel: String,
+    val nextRound: String,
+    val finishRound: String,
+    val noPromptsFallback: String,
+    val gameOverTitle: String,
+    val gameOverMessage: String,
+    val playAgain: String,
+    val exitToHome: String,
+    val supportTitle: String,
+    val supportMessage: String,
+    val supportButton: String,
+    val supportThankYou: String,
+    val supportUnavailable: String,
+    val close: String
+)
+
+private val EnglishStrings = AppStrings(
+    appName = "Truth or Dare Roulette",
+    play = "Play",
+    howToPlay = "How to Play",
+    gotIt = "Got it",
+    phase1Title = "Phase 1 · Setup",
+    phase1Desc = "Choose Truth or Dare and enter your prompts. Tap \"Add another Truth/Dare\" to build the pool—you need at least 2 players or prompts before \"Begin game\" unlocks.",
+    phase2Title = "Phase 2 · Finger Roulette",
+    phase2Desc = "Gather around and have every player place a finger on the screen at the same time. The roulette detects all fingers and randomly locks onto one player.",
+    phase3Title = "Phase 3 · Truth or Dare & Rounds",
+    phase3Desc = "The chosen player must answer the selected Truth or complete the Dare. Once done, start the next round and place your fingers on the screen again!",
+    setupTitle = "Truth or Dare",
+    truth = "Truth",
+    dare = "Dare",
+    truthPrefix = "Is it true that",
+    darePrefix = "Do you dare",
+    continueHere = "Continue here...",
+    addAnother = "Add another Truth/Dare",
+    beginGame = "Begin game",
+    placeYourFingers = "Place your fingers",
+    back = "Back",
+    truthLabel = "TRUTH",
+    dareLabel = "DARE",
+    nextRound = "Next Round",
+    finishRound = "Continue",
+    noPromptsFallback = "No prompts added yet.",
+    gameOverTitle = "All prompts used!",
+    gameOverMessage = "You've gone through every Truth and Dare. Want to play again with new prompts or exit to Home?",
+    playAgain = "Play Again",
+    exitToHome = "Exit",
+    supportTitle = "Buy Us a Coffee",
+    supportMessage = "Hi! We're Nikos Tsagkaris and Iasonas Balkamos. If you enjoyed the game and would like to buy us a coffee, here's your chance!",
+    supportButton = "Pay €2 via Google Play",
+    supportThankYou = "Thank you so much for the coffee! ❤️",
+    supportUnavailable = "Google Play Billing is not available right now (make sure the app is installed from Google Play).",
+    close = "Close"
+)
+
+private val FrenchStrings = AppStrings(
+    appName = "Action ou Vérité Roulette",
+    play = "Jouer",
+    howToPlay = "Comment jouer",
+    gotIt = "Compris",
+    phase1Title = "Phase 1 · Préparation",
+    phase1Desc = "Choisissez Vérité ou Action et écrivez vos défis. Appuyez sur « Ajouter un autre Action/Vérité » pour créer la liste — il faut au moins 2 joueurs ou défis pour débloquer « Commencer la partie ».",
+    phase2Title = "Phase 2 · Roulette des doigts",
+    phase2Desc = "Rassemblez-vous et demandez à chaque joueur de poser un doigt sur l'écran en même temps. La roulette détecte tous les doigts et en choisit un au hasard.",
+    phase3Title = "Phase 3 · Action ou Vérité & Tours",
+    phase3Desc = "Le joueur choisi doit répondre à la Vérité ou réaliser l'Action. Une fois terminé, lancez le tour suivant et reposez vos doigts sur l'écran !",
+    setupTitle = "Action ou Vérité",
+    truth = "Vérité",
+    dare = "Action",
+    truthPrefix = "Est-il vrai que",
+    darePrefix = "Oses-tu",
+    continueHere = "Continuez ici...",
+    addAnother = "Ajouter un autre Action/Vérité",
+    beginGame = "Commencer la partie",
+    placeYourFingers = "Posez vos doigts",
+    back = "Retour",
+    truthLabel = "VÉRITÉ",
+    dareLabel = "ACTION",
+    nextRound = "Tour suivant",
+    finishRound = "Continuer",
+    noPromptsFallback = "Aucun défi ajouté pour l'instant.",
+    gameOverTitle = "Tous les défis ont été joués !",
+    gameOverMessage = "Vous avez terminé toutes les Actions et Vérités. Voulez-vous rejouer avec de nouveaux défis ou revenir à l'accueil ?",
+    playAgain = "Rejouer",
+    exitToHome = "Quitter",
+    supportTitle = "Offrez-nous un café",
+    supportMessage = "Salut ! Nous sommes Nikos Tsagkaris et Iasonas Balkamos. Si le jeu vous a plu et que vous souhaitez nous offrir un café, c'est l'occasion !",
+    supportButton = "Payer 2 € via Google Play",
+    supportThankYou = "Merci beaucoup pour le café ! ❤️",
+    supportUnavailable = "Google Play Billing n'est pas disponible pour le moment (vérifiez que l'application provient de Google Play).",
+    close = "Fermer"
+)
+
+private val GreekStrings = AppStrings(
+    appName = "Ρουλέτα Θάρρος ή Αλήθεια",
+    play = "Παίξε",
+    howToPlay = "Πώς παίζεται",
+    gotIt = "Το κατάλαβα",
+    phase1Title = "Φάση 1 · Προετοιμασία",
+    phase1Desc = "Διάλεξε Αλήθεια ή Θάρρος και γράψε τις προτάσεις σας. Πάτα «Πρόσθεσε κι άλλο Θάρρος/Αλήθεια» για να φτιάξετε τη λίστα — χρειάζονται τουλάχιστον 2 παίκτες ή προτάσεις για να ξεκλειδώσει το «Έναρξη παιχνιδιού».",
+    phase2Title = "Φάση 2 · Ρουλέτα Δαχτύλων",
+    phase2Desc = "Μαζευτείτε γύρω από το κινητό και ακουμπήστε όλοι ταυτόχρονα ένα δάχτυλο στην οθόνη. Η ρουλέτα ανιχνεύει όλα τα δάχτυλα και διαλέγει τυχαία έναν παίκτη.",
+    phase3Title = "Φάση 3 · Θάρρος ή Αλήθεια & Γύροι",
+    phase3Desc = "Ο επιλεγμένος παίκτης πρέπει να απαντήσει στην Αλήθεια ή να εκτελέσει το Θάρρος. Μόλις τελειώσει, ξεκινήστε τον επόμενο γύρο και ακουμπήστε ξανά τα δάχτυλά σας!",
+    setupTitle = "Θάρρος ή Αλήθεια",
+    truth = "Αλήθεια",
+    dare = "Θάρρος",
+    truthPrefix = "Είναι αλήθεια ότι",
+    darePrefix = "Τολμάς να",
+    continueHere = "Συνέχισε εδώ...",
+    addAnother = "Πρόσθεσε κι άλλο Θάρρος/Αλήθεια",
+    beginGame = "Έναρξη παιχνιδιού",
+    placeYourFingers = "Ακουμπήστε τα δάχτυλά σας",
+    back = "Πίσω",
+    truthLabel = "ΑΛΗΘΕΙΑ",
+    dareLabel = "ΘΑΡΡΟΣ",
+    nextRound = "Επόμενος γύρος",
+    finishRound = "Συνέχεια",
+    noPromptsFallback = "Δεν έχουν προστεθεί προτάσεις ακόμα.",
+    gameOverTitle = "Τελείωσαν όλες οι προτάσεις!",
+    gameOverMessage = "Περάσατε από όλες τις Αλήθειες και τα Θάρρη. Θέλετε να παίξετε ξανά με νέες προτάσεις ή να βγείτε στην αρχική;",
+    playAgain = "Παίξε ξανά",
+    exitToHome = "Έξοδος",
+    supportTitle = "Κεράστε μας έναν καφέ",
+    supportMessage = "Γεια σας! Είμαστε ο Νίκος Τσαγκάρης και ο Ιάσονας Μπάλκαμος. Αν σας άρεσε το παιχνίδι και θέλετε να μας κεράσετε έναν καφέ, ορίστε η ευκαιρία!",
+    supportButton = "Πλήρωσε 2€ μέσω Google Play",
+    supportThankYou = "Ευχαριστούμε πολύ για τον καφέ! ❤️",
+    supportUnavailable = "Η πληρωμή μέσω Google Play δεν είναι διαθέσιμη αυτή τη στιγμή (βεβαιωθείτε ότι η εφαρμογή έχει εγκατασταθεί από το Google Play).",
+    close = "Κλείσιμο"
+)
+
+fun stringsFor(language: AppLanguage): AppStrings = when (language) {
+    AppLanguage.EN -> EnglishStrings
+    AppLanguage.FR -> FrenchStrings
+    AppLanguage.EL -> GreekStrings
+}
+
+val LocalAppStrings = staticCompositionLocalOf { EnglishStrings }

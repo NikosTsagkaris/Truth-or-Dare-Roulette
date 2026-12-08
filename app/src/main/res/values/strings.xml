@@ -1,4 +1,26 @@
 <resources>
     <string name="app_name">Truth or Dare Roulette</string>
     <string name="play">Play</string>
+    <string name="how_to_play">How to Play</string>
+    <string name="how_to_play_title">How to Play</string>
+    <string name="how_to_play_got_it">Got it</string>
+    <string name="how_to_play_phase_1_title">Phase 1 · Setup</string>
+    <string name="how_to_play_phase_1_desc">Choose Truth or Dare and enter your prompts. Tap \"Add another truth/dare\" to build the pool—you need at least 2 players or prompts before \"Begin Game\" unlocks.</string>
+    <string name="how_to_play_phase_2_title">Phase 2 · Finger Roulette</string>
+    <string name="how_to_play_phase_2_desc">Gather around and have every player place a finger on the screen at the same time. The roulette detects all fingers and randomly locks onto one player.</string>
+    <string name="how_to_play_phase_3_title">Phase 3 · Truth or Dare &amp; Rounds</string>
+    <string name="how_to_play_phase_3_desc">The chosen player must answer the selected Truth or complete the Dare. Once done, start the next round and place your fingers on the screen again!</string>
+    <string name="place_your_fingers">Place your fingers</string>
+    <string name="back">Back</string>
+    <string name="next_round">Next Round</string>
+    <string name="truth_label">TRUTH</string>
+    <string name="dare_label">DARE</string>
+    <string name="truth_prefix">Is it true that</string>
+    <string name="dare_prefix">Do you dare</string>
+    <string name="no_prompts_fallback">No prompts added yet.</string>
+    <string name="finish_round">Continue</string>
+    <string name="game_over_title">All prompts used!</string>
+    <string name="game_over_message">You\'ve gone through every Truth and Dare. Want to play again with new prompts or exit to Home?</string>
+    <string name="play_again">Play Again</string>
+    <string name="exit_to_home">Exit</string>
 </resources>

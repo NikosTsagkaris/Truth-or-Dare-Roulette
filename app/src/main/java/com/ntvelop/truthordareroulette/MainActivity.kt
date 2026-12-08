@@ -11,12 +11,16 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.ntvelop.truthordareroulette.ui.localization.AppLanguage
+import com.ntvelop.truthordareroulette.ui.localization.LocalAppStrings
+import com.ntvelop.truthordareroulette.ui.localization.stringsFor
 import com.ntvelop.truthordareroulette.ui.screens.GameScreen
 import com.ntvelop.truthordareroulette.ui.screens.HomeScreen
 import com.ntvelop.truthordareroulette.ui.screens.SplashScreen
@@ -64,44 +68,60 @@ fun TruthOrDareApp(modifier: Modifier = Modifier) {
         mutableStateOf(arrayListOf<GameCommand>())
     }
 
-    Crossfade(
-        targetState = showSplash,
-        animationSpec = tween(durationMillis = 350),
-        label = "splash_crossfade"
-    ) { splashVisible ->
-        if (splashVisible) {
-            SplashScreen(
-                onFinished = { showSplash = false },
-                modifier = modifier
-            )
-        } else {
-            when (currentScreen) {
-                AppScreen.HOME -> {
-                    HomeScreen(
-                        onPlayClick = {
-                            currentScreen = AppScreen.SETUP
-                        },
-                        modifier = modifier
-                    )
-                }
+    var selectedLanguage by rememberSaveable {
+        mutableStateOf(AppLanguage.EN)
+    }
 
-                AppScreen.SETUP -> {
-                    SetupScreen(
-                        onBeginGame = { commands ->
-                            savedCommands = ArrayList(commands)
-                            currentScreen = AppScreen.GAME
-                        },
-                        modifier = modifier
-                    )
-                }
+    CompositionLocalProvider(LocalAppStrings provides stringsFor(selectedLanguage)) {
+        Crossfade(
+            targetState = showSplash,
+            animationSpec = tween(durationMillis = 350),
+            label = "splash_crossfade"
+        ) { splashVisible ->
+            if (splashVisible) {
+                SplashScreen(
+                    onFinished = { showSplash = false },
+                    modifier = modifier
+                )
+            } else {
+                when (currentScreen) {
+                    AppScreen.HOME -> {
+                        HomeScreen(
+                            onPlayClick = {
+                                currentScreen = AppScreen.SETUP
+                            },
+                            selectedLanguage = selectedLanguage,
+                            onLanguageChange = { selectedLanguage = it },
+                            modifier = modifier
+                        )
+                    }
 
-                AppScreen.GAME -> {
-                    GameScreen(
-                        onBackClick = {
-                            currentScreen = AppScreen.HOME
-                        },
-                        modifier = modifier
-                    )
+                    AppScreen.SETUP -> {
+                        SetupScreen(
+                            onBeginGame = { commands ->
+                                savedCommands = ArrayList(commands)
+                                currentScreen = AppScreen.GAME
+                            },
+                            onBackClick = {
+                                currentScreen = AppScreen.HOME
+                            },
+                            modifier = modifier
+                        )
+                    }
+
+                    AppScreen.GAME -> {
+                        GameScreen(
+                            commands = savedCommands,
+                            onPlayAgainClick = {
+                                savedCommands = arrayListOf()
+                                currentScreen = AppScreen.SETUP
+                            },
+                            onBackClick = {
+                                currentScreen = AppScreen.HOME
+                            },
+                            modifier = modifier
+                        )
+                    }
                 }
             }
         }
