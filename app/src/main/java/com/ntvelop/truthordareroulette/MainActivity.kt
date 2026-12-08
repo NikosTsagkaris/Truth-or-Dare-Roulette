@@ -1,7 +1,9 @@
 package com.ntvelop.truthordareroulette
 
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,15 +18,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.ntvelop.truthordareroulette.ui.screens.GameScreen
 import com.ntvelop.truthordareroulette.ui.screens.HomeScreen
+import com.ntvelop.truthordareroulette.ui.screens.SplashScreen
+import com.ntvelop.truthordareroulette.ui.theme.TrueBlack
 import com.ntvelop.truthordareroulette.ui.theme.TruthOrDareRouletteTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
+        )
         setContent {
             TruthOrDareRouletteTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                Scaffold(
+                    modifier = Modifier.fillMaxSize(),
+                    containerColor = TrueBlack
+                ) { innerPadding ->
                     TruthOrDareApp(modifier = Modifier.padding(innerPadding))
                 }
             }
@@ -34,18 +44,28 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun TruthOrDareApp(modifier: Modifier = Modifier) {
+    var showSplash by rememberSaveable { mutableStateOf(true) }
     var isPlaying by rememberSaveable { mutableStateOf(false) }
 
-    if (isPlaying) {
-        GameScreen(
-            onBackClick = { isPlaying = false },
-            modifier = modifier
-        )
-    } else {
-        HomeScreen(
-            onPlayClick = { isPlaying = true },
-            modifier = modifier
-        )
+    when {
+        showSplash -> {
+            SplashScreen(
+                onFinished = { showSplash = false },
+                modifier = modifier
+            )
+        }
+        isPlaying -> {
+            GameScreen(
+                onBackClick = { isPlaying = false },
+                modifier = modifier
+            )
+        }
+        else -> {
+            HomeScreen(
+                onPlayClick = { isPlaying = true },
+                modifier = modifier
+            )
+        }
     }
 }
 
