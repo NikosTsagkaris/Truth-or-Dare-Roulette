@@ -4,13 +4,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.truthordareroulette"
+    namespace = "com.ntvelop.truthordareroulette"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.truthordareroulette"
+        applicationId = "com.ntvelop.truthordareroulette"
         minSdk = 30
         targetSdk = 37
         versionCode = 1

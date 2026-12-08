@@ -1,4 +1,4 @@
-package com.example.truthordareroulette.ui.theme
+package com.ntvelop.truthordareroulette.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

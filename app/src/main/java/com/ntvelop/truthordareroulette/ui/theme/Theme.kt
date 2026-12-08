@@ -1,4 +1,4 @@
-package com.example.truthordareroulette.ui.theme
+package com.ntvelop.truthordareroulette.ui.theme
 
 import android.app.Activity
 import android.os.Build

@@ -1,4 +1,4 @@
-package com.example.truthordareroulette
+package com.ntvelop.truthordareroulette
 
 import org.junit.Test
 

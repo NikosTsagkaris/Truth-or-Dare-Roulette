@@ -1,4 +1,4 @@
-package com.example.truthordareroulette
+package com.ntvelop.truthordareroulette
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -14,9 +14,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.truthordareroulette.ui.screens.GameScreen
-import com.example.truthordareroulette.ui.screens.HomeScreen
-import com.example.truthordareroulette.ui.theme.TruthOrDareRouletteTheme
+import com.ntvelop.truthordareroulette.ui.screens.GameScreen
+import com.ntvelop.truthordareroulette.ui.screens.HomeScreen
+import com.ntvelop.truthordareroulette.ui.theme.TruthOrDareRouletteTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

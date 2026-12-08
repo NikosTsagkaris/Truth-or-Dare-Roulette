@@ -1,4 +1,4 @@
-package com.example.truthordareroulette.ui.components
+package com.ntvelop.truthordareroulette.ui.components
 
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.widthIn
@@ -11,8 +11,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.truthordareroulette.R
-import com.example.truthordareroulette.ui.theme.TruthOrDareRouletteTheme
+import com.ntvelop.truthordareroulette.R
+import com.ntvelop.truthordareroulette.ui.theme.TruthOrDareRouletteTheme
 
 /**
  * Fixed, standalone Play button.
