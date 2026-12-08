@@ -1,6 +1,5 @@
 package com.ntvelop.truthordareroulette
 
-import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -23,7 +22,16 @@ import com.ntvelop.truthordareroulette.ui.screens.HomeScreen
 import com.ntvelop.truthordareroulette.ui.screens.SplashScreen
 import com.ntvelop.truthordareroulette.ui.theme.TrueBlack
 import com.ntvelop.truthordareroulette.ui.theme.TruthOrDareRouletteTheme
+import com.ntvelop.truthordareroulette.ui.screens.SetupScreen
+import com.ntvelop.truthordareroulette.model.GameCommand
+import android.graphics.Color
 
+
+enum class AppScreen {
+    HOME,
+    SETUP,
+    GAME
+}
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,7 +55,14 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun TruthOrDareApp(modifier: Modifier = Modifier) {
     var showSplash by rememberSaveable { mutableStateOf(true) }
-    var isPlaying by rememberSaveable { mutableStateOf(false) }
+
+    var currentScreen by rememberSaveable {
+        mutableStateOf(AppScreen.HOME)
+    }
+
+    var savedCommands by rememberSaveable {
+        mutableStateOf(arrayListOf<GameCommand>())
+    }
 
     Crossfade(
         targetState = showSplash,
@@ -59,16 +74,36 @@ fun TruthOrDareApp(modifier: Modifier = Modifier) {
                 onFinished = { showSplash = false },
                 modifier = modifier
             )
-        } else if (isPlaying) {
-            GameScreen(
-                onBackClick = { isPlaying = false },
-                modifier = modifier
-            )
         } else {
-            HomeScreen(
-                onPlayClick = { isPlaying = true },
-                modifier = modifier
-            )
+            when (currentScreen) {
+                AppScreen.HOME -> {
+                    HomeScreen(
+                        onPlayClick = {
+                            currentScreen = AppScreen.SETUP
+                        },
+                        modifier = modifier
+                    )
+                }
+
+                AppScreen.SETUP -> {
+                    SetupScreen(
+                        onBeginGame = { commands ->
+                            savedCommands = ArrayList(commands)
+                            currentScreen = AppScreen.GAME
+                        },
+                        modifier = modifier
+                    )
+                }
+
+                AppScreen.GAME -> {
+                    GameScreen(
+                        onBackClick = {
+                            currentScreen = AppScreen.HOME
+                        },
+                        modifier = modifier
+                    )
+                }
+            }
         }
     }
 }
