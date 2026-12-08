@@ -6,6 +6,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -47,20 +49,22 @@ fun TruthOrDareApp(modifier: Modifier = Modifier) {
     var showSplash by rememberSaveable { mutableStateOf(true) }
     var isPlaying by rememberSaveable { mutableStateOf(false) }
 
-    when {
-        showSplash -> {
+    Crossfade(
+        targetState = showSplash,
+        animationSpec = tween(durationMillis = 350),
+        label = "splash_crossfade"
+    ) { splashVisible ->
+        if (splashVisible) {
             SplashScreen(
                 onFinished = { showSplash = false },
                 modifier = modifier
             )
-        }
-        isPlaying -> {
+        } else if (isPlaying) {
             GameScreen(
                 onBackClick = { isPlaying = false },
                 modifier = modifier
             )
-        }
-        else -> {
+        } else {
             HomeScreen(
                 onPlayClick = { isPlaying = true },
                 modifier = modifier
