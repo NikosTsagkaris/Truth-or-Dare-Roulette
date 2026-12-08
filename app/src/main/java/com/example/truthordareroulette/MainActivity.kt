@@ -7,10 +7,15 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.truthordareroulette.ui.screens.GameScreen
+import com.example.truthordareroulette.ui.screens.HomeScreen
 import com.example.truthordareroulette.ui.theme.TruthOrDareRouletteTheme
 
 class MainActivity : ComponentActivity() {
@@ -20,10 +25,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             TruthOrDareRouletteTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                    TruthOrDareApp(modifier = Modifier.padding(innerPadding))
                 }
             }
         }
@@ -31,17 +33,26 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Goodnight $name!",
-        modifier = modifier
-    )
+fun TruthOrDareApp(modifier: Modifier = Modifier) {
+    var isPlaying by rememberSaveable { mutableStateOf(false) }
+
+    if (isPlaying) {
+        GameScreen(
+            onBackClick = { isPlaying = false },
+            modifier = modifier
+        )
+    } else {
+        HomeScreen(
+            onPlayClick = { isPlaying = true },
+            modifier = modifier
+        )
+    }
 }
 
 @Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
+fun TruthOrDareAppPreview() {
     TruthOrDareRouletteTheme {
-        Greeting("Android")
+        TruthOrDareApp()
     }
 }
